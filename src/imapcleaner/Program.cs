@@ -8,13 +8,13 @@ namespace ImapCleaner;
 internal static class Program
 {
     private const string Usage = """
-        Usage: imapcleaner <LIST|DELETE> --maxDate <dd-MMM-yyyy> [--limit <n>]
+        Usage: imapcleaner FOLDERS [--username <user>] [--password <pass>]
+               imapcleaner <LIST|DELETE> --maxDate <dd-MMM-yyyy> [--limit <n>]
                            [--username <user>] [--password <pass>]
                            [--host <host>] [--port <port>] [--folder <folder>]
-               imapcleaner FOLDERS [--username <user>] [--password <pass>]
 
-          LIST     List date, sender and subject of up to <limit> emails received on or before maxDate.
           FOLDERS  List the full name of every folder (use these with --folder).
+          LIST     List date, sender and subject of up to <limit> emails received on or before maxDate.
           DELETE   PERMANENTLY delete up to <limit> emails received on or before maxDate
                    (shows first/last email and asks you to retype the count to confirm).
 
@@ -268,7 +268,7 @@ internal sealed record Options(
             Get(flag, envKey) is { Length: > 0 } v ? v
             : throw new ArgumentException($"--{flag} (or {envKey}) is required.");
 
-        if (command is null) throw new ArgumentException("A command (LIST or DELETE) is required.");
+        if (command is null) throw new ArgumentException("A command (FOLDERS, LIST, or DELETE) is required.");
 
         var maxDate = DateTime.MinValue;
         if (command != "FOLDERS")

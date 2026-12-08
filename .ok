@@ -1,0 +1,3 @@
+build: dotnet build .\src\imapcleaner\imapcleaner.csproj -c Release # build (Release)
+run: pushd .\src\imapcleaner; dotnet run -- FOLDERS; Pop-Location # list folders
+test: dotnet test .\src\imapcleaner\imapcleaner.csproj # no tests yet

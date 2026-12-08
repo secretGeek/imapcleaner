@@ -16,10 +16,8 @@ A small .NET command-line tool for cleaning old email out of an IMAP mailbox (Gm
 
 ## Usage
 
-From `src/imapcleaner`:
-
 ```
-dotnet run -- <COMMAND> [options]
+.\imapcleaner.exe <COMMAND> [options]
 ```
 
 ### Commands
@@ -40,7 +38,7 @@ Before deleting anything, `DELETE`:
 
 These checks reduce the chance of a mistake. They do not eliminate it. Once you confirm, the email is gone.
 
-On Gmail, removing a message from a label does not free space (it stays in All Mail), so `DELETE` moves the messages to `[Gmail]/Trash` and immediately expunges exactly those messages from Trash. On other servers it flags them `\Deleted` and expunges them in place.
+On Gmail, removing a message from a label (and `inbox` is just a label) does not free space (it stays in All Mail), so `DELETE` moves the messages to `[Gmail]/Trash` and immediately expunges those messages from Trash. On other servers it flags them `\Deleted` and expunges them in place.
 
 ### Options
 
