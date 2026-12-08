@@ -129,7 +129,7 @@ internal static class Program
 
         Console.WriteLine($"{uids.Count} message(s) in '{o.Folder}' were received on or before {o.MaxDate:dd-MMM-yyyy} (limit {o.Limit}).");
         Console.WriteLine();
-        Console.WriteLine($"{selected.Count} message(s) will be PERMANENTLY deleted. This cannot be undone.");
+        WriteRed($"WARNING: {selected.Count} message(s) will be PERMANENTLY deleted. This cannot be undone.");
 
         var ends = selected.Count == 1 ? [selected[0]] : new List<UniqueId> { selected[0], selected[^1] };
         var endSummaries = (await folder.FetchAsync(ends,
@@ -218,6 +218,14 @@ internal static class Program
 
         await client.DisconnectAsync(true);
         return 0;
+    }
+
+    private static void WriteRed(string message)
+    {
+        var previous = Console.ForegroundColor;
+        Console.ForegroundColor = ConsoleColor.Red;
+        try { Console.WriteLine(message); }
+        finally { Console.ForegroundColor = previous; }
     }
 
     private static int Fail(string message)

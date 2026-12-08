@@ -32,7 +32,7 @@ dotnet run -- <COMMAND> [options]
 
 - `LIST` — lists date, from address and subject of up to `--limit` emails in `--folder` received on or before `--maxDate` (oldest first). Opens the folder read-only.
 - `FOLDERS` — lists the full name of every folder (the values to pass to `--folder`, e.g. `INBOX/Forwarded` on Gmail).
-- `DELETE` — **permanently** deletes up to `--limit` emails (oldest first) received on or before `--maxDate`. The goal is to reclaim space, so it must never merely move mail to Trash. Before confirming it prints the count, says PERMANENTLY, and shows the first and last email in the set (just one line if only one email). The user must retype the exact count; anything else (including empty input / EOF) cancels with "Not confirmed" and exit code 5.
+- `DELETE` — **permanently** deletes up to `--limit` emails (oldest first) received on or before `--maxDate`. The goal is to reclaim space, so it must never merely move mail to Trash. Before confirming it prints the count in red, says PERMANENTLY, and shows the first and last email in the set (just one line if only one email). The user must retype the exact count; anything else (including empty input / EOF) cancels with "Not confirmed" and exit code 5.
   - Non-Gmail: flag `\Deleted` + expunge in place (UID EXPUNGE when UIDPLUS is available).
   - Gmail (`X-GM-EXT-1`): `\Deleted`+expunge outside Trash only removes the label (mail stays in All Mail), so it moves the messages to `[Gmail]/Trash`, then flags + UID-expunges exactly those messages (tracked via the UIDPLUS COPYUID map) inside Trash. Refuses to run if Trash or UIDPLUS is missing. If `--folder` is Trash itself, it expunges in place.
 
